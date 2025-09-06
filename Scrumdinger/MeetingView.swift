@@ -1,0 +1,49 @@
+//
+//  ContentView.swift
+//  Scrumdinger
+//
+//  Created by Dhalcir Anaya Vences on 3/09/25.
+//
+
+import SwiftUI
+
+struct MeetingView: View {
+    var body: some View {
+        VStack {
+            ProgressView(value:5, total: 15)
+            
+            HStack{
+                VStack(alignment: .leading){
+                    Text("Segundos Trascurridos")
+                        .font(.caption)
+                    Label("300", systemImage: "hourglass.tophalf.fill")
+                }
+                Spacer()
+                VStack(alignment: .trailing){
+                    Text("Segundos Restantes")
+                        .font(.caption)
+                    Label("600",systemImage: "hourglass.bottomhalf.fill")
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("tiempo regresivo")
+            .accessibilityValue("10 minutes")
+            Circle()
+                .strokeBorder(lineWidth: 24)
+            HStack{
+                Text("Speaker 1 de 3")
+                Spacer()
+                Button(action: {}){
+                    Image(systemName: "forward.fill")
+                }
+                .accessibilityLabel("Next Speaker")
+            }
+            
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    MeetingView()
+}
